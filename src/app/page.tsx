@@ -1,28 +1,35 @@
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
+import { Navbar, Logo } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
-import { Resume } from "@/components/sections/Resume";
-import { SocialLinks } from "@/components/sections/SocialLinks";
+import { Work } from "@/components/sections/Work";
+import { About, Experience } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
+import { getResumeMeta } from "@/lib/resume-meta";
+import { ArrowUp } from "lucide-react";
+import { siteConfig } from "@/data/site";
 
-/**
- * Home page — a one-page portfolio assembled from independent section
- * components. To reorder or remove a section, edit the JSX below
- * (each section lives in src/components/sections/).
- */
-export default function Home() {
+export default async function Home() {
+  const meta = await getResumeMeta();
   return (
     <>
       <Navbar />
       <main id="main">
         <Hero />
+        <Work />
         <About />
-        <Resume />
-        <SocialLinks />
+        <Experience meta={meta} />
         <Contact />
       </main>
-      <Footer />
+      <footer>
+        <div className="wrap">
+          <Logo />
+          <small>
+            © {new Date().getFullYear()} {siteConfig.name}
+          </small>
+          <a href="#home">
+            Back to top <ArrowUp size={17} />
+          </a>
+        </div>
+      </footer>
     </>
   );
 }
