@@ -49,6 +49,7 @@ export function report(length = 15, loom = 0, hours = 20) {
       capacity: sum("capacity"),
       target: sum("target"),
       actual: sum("actual"),
+      attainment: (100 * sum("actual")) / sum("target"),
       idle: sum("idle"),
       inspected: sum("inspected"),
       rejects,

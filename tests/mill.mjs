@@ -17,6 +17,7 @@ test("all loom and period filters preserve weighted counts and quantities",()=>{
        assert.equal(r.causes.reduce((sum,c)=>sum+c.value,0),r.failed)
        assert.equal(r.shortages,r.data.reduce((sum,d)=>sum+Math.max(0,d.plan-d.capacity),0))
        assert.ok(r.attainment>0 && r.attainment<=100)
+       for(const d of r.data) assert.equal(d.attainment.toFixed(1), (100*d.actual/d.target).toFixed(1))
        assert.ok(r.firstPass>0 && r.firstPass<=100)
        assert.ok(r.utilization<150)
        assert.equal(r.target,report(days,loom,20).supply)

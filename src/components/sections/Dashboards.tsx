@@ -382,7 +382,7 @@ function advice(mode: Mode, r: Report) {
     "Day " +
     worst.day +
     " had the lowest attainment at " +
-    pct(worst.actual / worst.target) +
+    pct(worst.attainment) +
     ". Review " +
     worst.idle +
     " lost loom hours that day before extending the schedule."
