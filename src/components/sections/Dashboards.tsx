@@ -24,6 +24,9 @@ import {
   csv,
 } from "@/data/mill";
 
+import { Scenario } from "./Scenario";
+import { standard } from "@/data/mill";
+
 const icons = [CalendarDays, Activity, ShieldCheck];
 function Trend({ r, mode }: { r: Report; mode: Mode }) {
   const [day, setDay] = useState(4);
@@ -36,10 +39,10 @@ function Trend({ r, mode }: { r: Report; mode: Mode }) {
     planning ? d.plan : quality ? d.yieldRate : d.actual,
   );
   const b = r.data.map((d) =>
-    planning ? d.capacity : quality ? 98 : d.target,
+    planning ? d.capacity : quality ? r.goal : d.target,
   );
   const step = quality
-    ? Math.max(1, Math.ceil((100 - Math.min(...a, 97)) / 4))
+    ? Math.max(1, Math.ceil((100 - Math.min(...a, r.goal, 97)) / 4))
     : Math.ceil(Math.max(...a, ...b) / 4 / (a[0] > 700 ? 250 : 25)) *
       (a[0] > 700 ? 250 : 25);
   const max = quality ? 100 : step * 4;
@@ -275,7 +278,7 @@ function Inspector({
         <div className="ticks">
           <span>0%</span>
           <span>100% at white mark</span>
-          <span>150%</span>
+          <span>150%+</span>
         </div>
         <label className="adjust">
           Hours per loom per day <b>{hours} h</b>
@@ -288,8 +291,8 @@ function Inspector({
           />
         </label>
         <p>
-          Move the slider to test the schedule. Planned changeovers reduce
-          available hours.
+          Move the slider to adjust daily hours. A load above 100% means demand
+          exceeds the period’s capacity.
         </p>
       </div>
     );
@@ -346,21 +349,30 @@ function Inspector({
       </div>
       <p>
         Each flagged roll counts once, under its main defect. The first-pass
-        target is 98%.
+        target is {r.goal}%.
       </p>
     </div>
   );
 }
 function advice(mode: Mode, r: Report) {
-  if (mode === "Planning")
-    return r.risk.length
-      ? "Demand exceeds capacity on " +
-          r.risk.length +
-          (r.risk.length === 1 ? " day" : " days") +
-          ". Review " +
-          format(r.shortages) +
-          " m² for reassignment before committing the schedule."
-      : "Every day fits the available capacity. Confirm yarn availability before releasing the plan.";
+  if (mode === "Planning") {
+    if (!r.risk.length)
+      return "Every day fits the available capacity. Confirm yarn availability before releasing the plan.";
+    const spare = r.shortages + r.supply - r.demand;
+    const overloaded =
+      r.risk.length === 1 ? "One day is" : r.risk.length + " days are";
+    return (
+      overloaded +
+      " overloaded by a total of " +
+      format(r.shortages) +
+      " m². " +
+      (spare
+        ? "Other days have " +
+          format(spare) +
+          " m² of spare capacity. Check due dates before moving work."
+        : "No other day has spare capacity. Check staffing and yarn before extending loom hours.")
+    );
+  }
   if (mode === "Quality") {
     const worst = r.data.reduce((a, b) => (a.yieldRate < b.yieldRate ? a : b));
     return r.failed
@@ -378,13 +390,15 @@ function advice(mode: Mode, r: Report) {
   const worst = r.data.reduce((a, b) =>
     a.actual / a.target < b.actual / b.target ? a : b,
   );
+  if (r.downtime === 0)
+    return "All modeled stop time has been recovered. Output now matches the scheduled target.";
   return (
     "Day " +
     worst.day +
     " had the lowest attainment at " +
     pct(worst.attainment) +
     ". Review " +
-    worst.idle +
+    Number(worst.idle.toFixed(2)) +
     " lost loom hours that day before extending the schedule."
   );
 }
@@ -395,7 +409,14 @@ export function Dashboards() {
   const [hours, setHours] = useState(20);
   const [large, setLarge] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
-  const r = report(length, loom, hours);
+  const [inputs, setInputs] = useState(standard);
+  const base = report(length, loom, 20);
+  const r = report(length, loom, hours, {
+    ...inputs,
+    saved: mode === "Operations" ? inputs.saved : 0,
+    prevent: mode === "Quality" ? inputs.prevent : 0,
+  });
+
   useEffect(() => {
     const sync = () => {
       const tab = modes.find((m) => "#" + m.toLowerCase() === location.hash);
@@ -474,6 +495,7 @@ export function Dashboards() {
               setLength(15);
               setHours(20);
               setLoom(0);
+              setInputs(standard);
             }}
           >
             <RotateCcw />
@@ -505,6 +527,15 @@ export function Dashboards() {
         </strong>
         <span>Simulated data</span>
       </div>
+      <Scenario
+        key={mode}
+        mode={mode}
+        r={r}
+        base={base}
+        change={(v) => setInputs((s) => ({ ...s, ...v }))}
+        hours={hours}
+        setHours={setHours}
+      />
       <Metrics mode={mode} r={r} />
       <div className="charts">
         <Trend mode={mode} r={r} />
@@ -526,9 +557,9 @@ export function Dashboards() {
         Factory dashboards<span>.</span>
       </h2>
       <p className="copy">
-        Explore a 15-day scenario across 11 carpet looms. Test a production
-        plan, investigate lost output or trace quality issues. Touch a chart to
-        inspect a day.
+        Choose a dashboard, then edit the figures or try a preset. Each
+        simulation starts with the same 11 carpet looms. Select a day on the
+        chart to see its numbers.
       </p>
       {large ? <div className="boardSpace" /> : board}
       <dialog

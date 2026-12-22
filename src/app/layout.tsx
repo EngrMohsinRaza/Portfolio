@@ -30,6 +30,11 @@ const person = {
   "@type": "Person",
   name: site.name,
   jobTitle: site.title,
+  image: site.siteUrl + "/mohsin-raza.webp",
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "University of the Punjab",
+  },
   description: site.description,
   url: site.siteUrl,
   address: {

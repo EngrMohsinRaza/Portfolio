@@ -127,6 +127,19 @@ export function Hero() {
         <div className="wrap heroInner">
           <div className="intro">
             <div className="location">
+              <a
+                href="#about"
+                className="thumb"
+                aria-label="About Muhammad Mohsin Raza"
+              >
+                <Image
+                  src="/mohsin-raza.webp"
+                  alt=""
+                  width={52}
+                  height={52}
+                  unoptimized
+                />
+              </a>
               <span className="status">
                 <i />
                 {site.availability}
@@ -195,9 +208,9 @@ export function Hero() {
 }
 export function Brands() {
   return (
-    <aside className="wrap brands" aria-label="Apparel brand experience">
+    <aside className="wrap brands" aria-label="Manufacturing brand experience">
       <div>
-        <div className="eyebrow">Apparel manufacturing</div>
+        <div className="eyebrow">Textiles &amp; carpets</div>
         <h3>Brands I’ve worked with</h3>
       </div>
       <div className="marks">
@@ -216,6 +229,14 @@ export function Brands() {
           alt="Levi’s"
           width={96}
           height={40}
+          unoptimized
+        />
+        <Image
+          src="/alhayat.webp"
+          className="hayat"
+          alt="Al Hayat Carpet"
+          width={2089}
+          height={753}
           unoptimized
         />
       </div>
