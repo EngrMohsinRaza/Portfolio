@@ -1,5 +1,7 @@
 import { Navbar, Logo } from "@/components/layout/Navbar";
-import { Hero } from "@/components/sections/Hero";
+import { Hero, Brands } from "@/components/sections/Hero";
+import { Dashboards } from "@/components/sections/Dashboards";
+import { Systems } from "@/components/sections/Systems";
 import { Work } from "@/components/sections/Work";
 import { About, Experience } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
@@ -14,6 +16,9 @@ export default async function Home() {
       <Navbar />
       <main id="main">
         <Hero />
+        <Dashboards />
+        <Systems />
+        <Brands />
         <Work />
         <About />
         <Experience meta={meta} />

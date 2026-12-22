@@ -1,18 +1,10 @@
-# Publishing this portfolio
+# Portfolio releases
 
-The existing Vercel project is `engr-mohsin-raza/portfolio`. Its public address is https://portfolio-swart-omega-81.vercel.app/. Keep the existing project and domain aliases.
+The GitHub repository is `EngrMohsinRaza/Portfolio`. Its main branch is connected to the existing Vercel project `engr-mohsin-raza/portfolio`. The public address is https://portfolio-swart-omega-81.vercel.app/.
 
-## Syncing GitHub after a direct Vercel release
+1. Make changes in a current checkout. Review the diff and keep credentials, environment files, build output and dependencies out of Git.
+2. Run the checks in the README. Review desktop and phone layouts, dashboard filters and downloads, simulated order controls, CV links and the email draft.
+3. Push a branch for preview and merge the reviewed changes into main when ready for production. Vercel builds from the new commit. Confirm the deployment SHA in the project dashboard and verify the public address.
+4. To recover from a problem, use the Deployments page to roll back to the last working production deployment. Reconcile the repository before deploying again.
 
-A direct deployment does not update the connected GitHub source. Pushing an old copy of the site to the production branch can replace the redesign.
-
-1. Start with a clean local clone of `EngrMohsinRaza/Portfolio` and create a branch. This redesign was based on commit `7fee662f`. Review any newer changes before merging.
-2. Replace the entire `src` directory with this version so the obsolete components are removed. Copy the included public assets, dependency files, configuration and documentation to the matching paths. Preserve the repository’s own hidden Git directory and any local configuration.
-3. Run `npm ci`, `npm run lint` and `npm run build`. Inspect the diff, including deletions. Keep credentials, local environment files, dependencies and build output out of Git.
-4. Push the branch, review the Vercel preview and merge when ready. Verify the main address and CV on a phone.
-
-## Direct Vercel deployment
-
-From this folder run `vercel link --scope engr-mohsin-raza --project portfolio`. Check that the CLI selected the existing project. Use `vercel deploy` for a preview. After testing it, use `vercel deploy --prod` for production. The project uses the standard Next.js preset. The page does not require additional hosted services.
-
-If you need to revert a release, open the project’s Deployments page and select the last working production deployment for rollback. Confirm the public address afterward and reconcile the repository before the next release.
+This project uses the standard Next.js preset with locally bundled fonts. No extra paid services, databases or custom build settings are required.

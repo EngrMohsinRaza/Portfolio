@@ -1,6 +1,7 @@
 import Image from "next/image";
 import {
   ArrowDown,
+  ArrowUpRight,
   Download,
   MapPin,
   BriefcaseBusiness,
@@ -9,75 +10,113 @@ import {
   PanelsTopLeft,
 } from "lucide-react";
 import { siteConfig as site } from "@/data/site";
-import { projects } from "@/data/portfolio";
+import { report, format, pct, modes } from "@/data/mill";
+import { siAdidas, siNike } from "simple-icons";
 const stats = [
-  { value: "10", label: "Years of experience", icon: BriefcaseBusiness },
-  { value: "50", label: "SOPs developed", icon: FileCheck2 },
-  { value: "500", label: "Workers trained", icon: UsersRound },
-  { value: "15", label: "Apps & dashboards", icon: PanelsTopLeft },
+  { value: "10", label: "Years of experience", Icon: BriefcaseBusiness },
+  { value: "50", label: "SOPs developed", Icon: FileCheck2 },
+  { value: "500", label: "Workers trained", Icon: UsersRound },
+  { value: "15", label: "Apps & dashboards", Icon: PanelsTopLeft },
 ];
-function Assembly() {
+const baseline = report();
+const cards = [
+  {
+    title: "Planned demand",
+    value: format(baseline.demand),
+    unit: "m²",
+    data: baseline.data.map((d) => d.plan),
+  },
+  {
+    title: "Target attainment",
+    value: pct(baseline.attainment),
+    data: baseline.data.map((d) => d.actual / d.target),
+  },
+  {
+    title: "First-pass yield",
+    value: pct(baseline.firstPass),
+    data: baseline.data.map((d) => d.yieldRate),
+  },
+];
+function Indicators() {
   return (
-    <div className="drawing">
-      <svg
-        className="construction"
-        viewBox="0 0 600 600"
-        fill="none"
-        aria-hidden="true"
-      >
-        <g stroke="currentColor" strokeWidth=".85">
-          <circle cx="300" cy="300" r="256" strokeDasharray="4 6" />
-          <circle cx="300" cy="300" r="232" strokeOpacity=".48" />
-          <path d="M27 300H573 M300 10V590" strokeDasharray="8 6" />
-          {[
-            [55, 55],
-            [545, 55],
-            [545, 545],
-            [55, 545],
-            [300, 44],
-            [300, 556],
-            [44, 300],
-            [556, 300],
-          ].map(([x, y]) => (
-            <path
-              key={x + "-" + y}
-              d={`M${x - 6} ${y}h12 M${x} ${y - 6}v12`}
-              strokeWidth="1.3"
-            />
-          ))}
-        </g>
-      </svg>
-      <Image
-        src="/assembly.webp"
-        alt="Exploded illustration of a steel gear and orange bearing assembly"
-        className="gear"
-        width={1254}
-        height={1254}
-        unoptimized
-        preload
-      />
-      <svg
-        className="leaders"
-        viewBox="0 0 600 600"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M420 160l59-59h93 M180 311l-58-58H15 M417 432l55 55h114"
-          stroke="currentColor"
-        />
-      </svg>
-      {projects.map((item, i) => (
-        <a
-          key={item.label}
-          className={"pin pin" + i}
-          href={"#case-" + (i + 1)}
-          aria-label={"Explore " + item.label + " case study"}
-        >
-          <span className="target" />
-          <span className="callout">{item.label}</span>
-        </a>
-      ))}
+    <div className="indicators">
+      {cards.map(({ title, value, unit, data }, i) => {
+        const path = data
+          .map((v, j) =>
+            [
+              j * 6,
+              28 -
+                (24 * (v - Math.min(...data))) /
+                  (Math.max(...data) - Math.min(...data) || 1),
+            ].join(","),
+          )
+          .join(" ");
+        return (
+          <a
+            href={"#" + modes[i].toLowerCase()}
+            className={"signal s" + i}
+            key={title}
+            aria-label={"Open " + modes[i] + " dashboard with simulated data"}
+          >
+            <span className="signalHead">
+              {title}
+              <ArrowUpRight size={14} />
+            </span>
+            <strong>
+              {value}
+              {unit && <small> {unit}</small>}
+            </strong>
+            <svg viewBox="-1 0 87 34" aria-hidden="true">
+              {i === 0 ? (
+                data.map((v, j) => (
+                  <rect
+                    x={j * 6}
+                    y={32 - (30 * v) / Math.max(...data)}
+                    width="3.8"
+                    height={(30 * v) / Math.max(...data)}
+                    key={j}
+                    rx="1.1"
+                    fill="currentColor"
+                    opacity={0.48 + (0.52 * j) / data.length}
+                  />
+                ))
+              ) : (
+                <>
+                  <defs>
+                    <linearGradient
+                      id={"spark" + i}
+                      x1="0"
+                      x2="0"
+                      y1="0"
+                      y2="1"
+                    >
+                      <stop stopColor="currentColor" stopOpacity=".34" />
+                      <stop
+                        offset="1"
+                        stopColor="currentColor"
+                        stopOpacity="0"
+                      />
+                    </linearGradient>
+                  </defs>
+                  <polygon
+                    points={"0,34 " + path + " 84,34"}
+                    fill={"url(#spark" + i + ")"}
+                  />
+                  <polyline
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinejoin="round"
+                    points={path}
+                  />
+                </>
+              )}
+            </svg>
+            <i aria-hidden="true" />
+          </a>
+        );
+      })}
+      <small className="demoNote">Simulated data · 11 looms</small>
     </div>
   );
 }
@@ -93,23 +132,24 @@ export function Hero() {
                 {site.availability}
               </span>
               <span className="city">
-                <MapPin size={15} />
+                <MapPin size={14} />
                 {site.location}
               </span>
             </div>
             <h1 id="intro">
               Muhammad
               <br />
-              Mohsin Raza<span>.</span>
+              <span>Mohsin Raza</span>
             </h1>
             <p className="role">{site.title}</p>
             <p className="lead">
-              I improve manufacturing processes and build the dashboards and
-              digital tools that help production teams make better decisions.
+              I turn textile and carpet production data into practical decisions
+              with interactive dashboards, Lean methods and custom AI-driven
+              mini‑ERP systems.
             </p>
             <div className="actions">
-              <a className="button primary" href="#work">
-                Explore work <ArrowDown />
+              <a className="button primary" href="#dashboards">
+                Explore dashboards <ArrowDown />
               </a>
               <a
                 className="button outline"
@@ -121,12 +161,22 @@ export function Hero() {
               </a>
             </div>
           </div>
-          <Assembly />
+          <div className="textile">
+            <Image
+              src="/fiber.webp"
+              alt="Glowing turquoise warp and weft threads forming a woven fabric"
+              unoptimized
+              width={1536}
+              height={1024}
+              preload
+            />
+            <Indicators />
+          </div>
         </div>
       </div>
       <div className="impact">
         <dl className="wrap">
-          {stats.map(({ value, label, icon: Icon }) => (
+          {stats.map(({ value, label, Icon }) => (
             <div className="stat" key={label}>
               <dt>
                 <Icon aria-hidden="true" />
@@ -141,5 +191,34 @@ export function Hero() {
         </dl>
       </div>
     </section>
+  );
+}
+export function Brands() {
+  return (
+    <aside className="wrap brands" aria-label="Apparel brand experience">
+      <div>
+        <div className="eyebrow">Apparel manufacturing</div>
+        <h3>Brands I’ve worked with</h3>
+      </div>
+      <div className="marks">
+        {[siNike, siAdidas].map((icon) => (
+          <svg
+            role="img"
+            aria-label={icon.title}
+            viewBox="0 0 24 24"
+            key={icon.title}
+          >
+            <path fill="currentColor" d={icon.path} />
+          </svg>
+        ))}
+        <Image
+          src="/levis.svg"
+          alt="Levi’s"
+          width={96}
+          height={40}
+          unoptimized
+        />
+      </div>
+    </aside>
   );
 }

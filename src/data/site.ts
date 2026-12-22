@@ -6,7 +6,7 @@ export const siteConfig = {
   location: "Dammam, Saudi Arabia",
   siteUrl: "https://portfolio-swart-omega-81.vercel.app",
   description:
-    "Industrial engineer in Dammam with 10+ years in textile and carpet manufacturing. Explore my work in Lean operations, capacity planning and production analytics.",
+    "Industrial engineer in Dammam with 10+ years in textile and carpet manufacturing. Explore interactive dashboards, AI-driven mini-ERP applications and Lean projects.",
   keywords: [
     "Muhammad Mohsin Raza",
     "Industrial engineer",
@@ -14,14 +14,21 @@ export const siteConfig = {
     "Lean manufacturing",
     "Continuous improvement",
     "Production planning",
+    "Textile manufacturing",
+    "Carpet manufacturing",
+    "MS Excel",
+    "Power BI",
+    "ERP systems",
+    "Google Sheets",
     "Dammam",
   ],
   nav: [
     { id: "home", label: "Home" },
+    { id: "dashboards", label: "Dashboards" },
+    { id: "systems", label: "Mini-ERP" },
     { id: "work", label: "Work" },
     { id: "about", label: "About" },
     { id: "experience", label: "Experience" },
-    { id: "contact", label: "Contact" },
   ],
   resume: {
     path: "/resume.pdf",

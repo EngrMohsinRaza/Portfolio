@@ -15,8 +15,8 @@ export function About() {
       <div className="wrap block aboutGrid">
         <div className="photo">
           <Image
-            src="/loom.webp"
-            alt="Illustration of orange threads passing through a weaving loom"
+            src="/carpet.webp"
+            alt="Illustration of a teal patterned carpet being woven on a loom"
             unoptimized
             width={1536}
             height={1024}
@@ -33,10 +33,10 @@ export function About() {
             waits, listen to operators and use data to find the constraint.
           </p>
           <p>
-            Over the past decade I’ve worked across apparel and carpet
-            manufacturing in Pakistan and Saudi Arabia. Today I pair Lean
-            methods with Excel, Power BI and custom Google Workspace apps to
-            help teams plan capacity and track orders.
+            In Pakistan I balanced apparel lines and built tools for staffing
+            decisions. In Dammam I’ve worked on a 15-day capacity forecast
+            across 11 carpet looms, order and split-order tracking, standard
+            procedures and operator training.
           </p>
           <ul className="credentials">
             <li>

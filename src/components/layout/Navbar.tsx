@@ -5,10 +5,24 @@ import { siteConfig as site } from "@/data/site";
 export function Logo() {
   return (
     <a href="#home" className="logo" aria-label={site.name + " home"}>
-      <svg width="43" height="34" viewBox="0 0 48 32" aria-hidden="true">
+      <svg
+        width="46"
+        height="36"
+        viewBox="0 0 52 41"
+        fill="none"
+        aria-hidden="true"
+      >
         <path
-          d="M0 31 11 1h9L9 31zm13 0L24 1h9L22 31zm13 0L37 1h6l4 30h-9l-1.3-13L32 31Z"
-          fill="currentColor"
+          d="M4 36V6l22 23L48 6v30M4 6l22 13L48 6"
+          stroke="currentColor"
+          strokeWidth="4"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M12 35V24l14 14 14-14v11"
+          stroke="#809cff"
+          strokeWidth="3"
+          strokeLinejoin="round"
         />
       </svg>
       {site.shortName}
