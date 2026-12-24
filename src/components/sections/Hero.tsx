@@ -15,7 +15,11 @@ import { siAdidas, siNike } from "simple-icons";
 const stats = [
   { value: "10", label: "Years of experience", Icon: BriefcaseBusiness },
   { value: "50", label: "SOPs developed", Icon: FileCheck2 },
-  { value: "500", label: "Workers trained", Icon: UsersRound },
+  {
+    value: "500",
+    label: "Workers trained in 10 Years of Experience",
+    Icon: UsersRound,
+  },
   { value: "15", label: "Apps & dashboards", Icon: PanelsTopLeft },
 ];
 const baseline = report();

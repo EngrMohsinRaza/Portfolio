@@ -522,6 +522,7 @@ h1 span {
 }
 .stat dt {
   padding-top: 5px;
+  text-wrap: balance;
   color: #b5c5d9;
   font-size: 14px;
   letter-spacing: -0.2px;
